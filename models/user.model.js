@@ -1,12 +1,11 @@
-import mongoose from "mongoose";
-import jwt from "jsonwebtoken";
+const mongoose = require("mongoose");
+const jwt = require("jsonwebtoken");
 
 const UserSchema = new mongoose.Schema({
   name: {
     type: String,
-    unique: true,
     trim: true,
-    required: [true, "Please provide a  name"],
+    required: [true, "Please provide a name"],
     minlength: 3,
     maxlength: 56,
   },
@@ -23,6 +22,17 @@ const UserSchema = new mongoose.Schema({
     minlength: 6,
     required: false,
   },
+  googleId: {
+    type: String,
+    unique: true,
+    sparse: true,
+  },
+  avatar: String,
+  provider: {
+    type: String,
+    enum: ["local", "google"],
+    default: "local",
+  },
 });
 
 UserSchema.methods.generateToken = function () {
@@ -34,4 +44,4 @@ UserSchema.methods.generateToken = function () {
 
 const User = mongoose.model("User", UserSchema);
 
-export default User;
+module.exports = User;
